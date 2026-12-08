@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty and full subset counts are one. Outside the valid size range no such subset exists. The later profile has its own one-based support convention.",
+      "clause": "orbit-count",
+      "conclusion": "Nat.card of the orbit quotient counts precisely the equivalence classes T(n,k).",
+      "definitions": "Equiv.Perm (Fin n) models S_n. Sized subsets are the finite subsets having exactly k elements. The product group acts by g a h⁻¹, so the set of translations is exactly the set g a h in §1.1.",
+      "dependencies": "Mathlib permutation, finite set, group action and cardinality definitions.",
+      "hypotheses": "No additional restriction on the group or subsets. The inverse on the right gives a genuine left action of the product group and ranges over all second factors.",
+      "nonvacuity": "For valid sizes the finite subset type is inhabited and the quotient is finite.",
+      "quantifiers": "For every natural n and k, with the paper's subset sizes 0 ≤ k ≤ n!.",
+      "scope_and_credit": "Paper §1.1 defines these orbits and attributes the two-subset formula and complement symmetry to Tripathi (2025).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All real arguments are covered, including negative floors and exact floor breakpoints.",
+      "clause": "floor-index",
+      "conclusion": "The center and scale are real; the index is an integer before any conversion to Nat.",
+      "definitions": "m = n! and floorIndex is the real expression's integer floor, exactly Corollary 1.2.",
+      "dependencies": "Mathlib real square root and integer floor.",
+      "hypotheses": "The factorial is positive, including n=0.",
+      "nonvacuity": "The scale sqrt(m/4) is positive for every n, so all integer indices are attained.",
+      "quantifiers": "Every n ∈ ℕ and x ∈ ℝ.",
+      "scope_and_credit": "Corollary 1.2 on printed p. 3 explicitly defines the center and scale using the factorial group cardinality and a real argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0,1 we use choose(1,0)/1; these finite initial cases cannot affect eventual existence. The corollary proof also writes a ratio using T(n,k_n(0)); positive rescaling at a fixed n leaves log-concavity invariant whenever that alternative ratio is defined.",
+      "clause": "normalization",
+      "conclusion": "This is the positive normalization displayed just before and in Corollary 1.2.",
+      "definitions": "Nat.choose with natural division by two gives the central binomial count using floor(m/2). The division by m² is real.",
+      "dependencies": "Mathlib Nat.choose, Nat factorial, coercions and real division.",
+      "hypotheses": "The denominator is positive. For n≥2, m is even.",
+      "nonvacuity": "Both m and the central binomial count are positive.",
+      "quantifiers": "For every natural n, including zero and one, normalization depends on n alone and is independent of all real interpolation arguments.",
+      "scope_and_credit": "Corollary 1.2 uses the displayed Λ_n. The proof's alternative central orbit normalization is unnecessary for this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 0, negative indices and indices above n! give zero, whereas index n! gives the full-set count divided by Λ_n. The definition in §1.1 of the unextended orbit count includes index 0.",
+      "clause": "profile-support",
+      "conclusion": "Inside the guard the profile is the orbit count divided by Λ_n, and outside it is zero.",
+      "definitions": "The profile uses floorIndex and the displayed positive normalization. The guard implements the one-based [n!] support of Corollary 1.2.",
+      "dependencies": "The floor, orbit quotient and normalization assessed above.",
+      "hypotheses": "The guard is checked on the integer index before conversion to Nat.",
+      "nonvacuity": "The profile is nonnegative everywhere and positive at all admissible subset indices.",
+      "quantifiers": "All n ∈ ℕ and all x ∈ ℝ, including real arguments outside support.",
+      "scope_and_credit": "The endpoint convention comes from Corollary 1.2. All three indices in the later disproof are in the one-based support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero profile values are allowed, the interior exponents are positive, and t=1/2 is included.",
+      "clause": "log-concavity",
+      "conclusion": "The inequality concerns the same n and the full real domain.",
+      "definitions": "The geometric interpolation inequality is the log-concavity condition for a nonnegative function on ℝ.",
+      "dependencies": "Mathlib Real.rpow and the nonnegative profile.",
+      "hypotheses": "Both endpoint weights are equality under the standard convention, hence strict interior weights suffice.",
+      "nonvacuity": "The inequality includes all pairs of interior support arguments and their midpoints.",
+      "quantifiers": "For all real x,y and each real t strictly between zero and one.",
+      "scope_and_credit": "Problem 2 asks eventual uniform log-concavity; Corollary 1.3 only gives a limit for each fixed pair of real parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every integer threshold, including negative ones, is covered by n=max(3,N.toNat). For m=n!, the three indices m−2,m−1,m lie in the support and give strict failure at the middle real point.",
+      "clause": "threshold",
+      "conclusion": "The existential proposition fixes the yes/no clause. The independently checked proof of its negation establishes that the set of eligible thresholds is empty, so the conditional request for the smallest threshold has no value.",
+      "definitions": "The target is the existence assertion in Problem 2 at §5, printed p. 16.",
+      "dependencies": "The target relies only on the definitions audited above. The proof candidate directly imports the upstream result at 65cf0e2d1df66bdf789024cdae335d32b34f6b94.",
+      "hypotheses": "There is no bound on n beyond the threshold and no restriction on real arguments.",
+      "nonvacuity": "For each integer N such a natural n exists, so the universal statement has instances for every proposed threshold.",
+      "quantifiers": "There exists an integer N such that every natural n with N ≤ n has global log-concavity.",
+      "scope_and_credit": "Bouthat and Tripathi posed Problem 2 in v1. The upstream TrureTuring result refutes it. Problem 1 concerns a joint probability distribution and fixed-subset marginals; Problems 3–6 concern convergence rates, expansion, centralizer bounds and random partition shapes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c73ba332f8d116001daec446da242378d3a6a08ddd14a12450dd8927c454379",
+  "repository": "lean4human/L4H-20261208-030212-C9D0-BouthatTripathiOrbitLogConcavity",
+  "reviewer_operation": "site-review-0_AV-mYiSBgBmAmmWH01_sb_8r9yNjEX9LgBbXS03lo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and actual target were compared with arXiv:2508.07463v1 §1.1, the display before Corollary 1.2, Corollaries 1.2–1.3 and the two sentences of Problem 2 on p. 16. All definitions, universal domains and the existence direction are represented. The conditional smallest-N clause is resolved by the checked disproof: for any integer N choose n=max(3,N.toNat), where the profile violates the midpoint inequality at three in-support consecutive floor indices. Consequently there is no eligible integer threshold. The original registration remains an open question as posed in v1, and the later Lean refutation is credited separately. Problem 1 is separately recorded under L4H-20261208-030806-C9D5-BouthatTripathiRandomPairStatistics and its outcome law and marginals have a different mathematical conclusion.",
+  "source_digest": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(n,k)$ count the equivalence classes of $k$-element subsets of $S_n$, where $A$ and $A'$ are equivalent if $A'=gAh$ for some $g,h\\in S_n$.",
+      "id": "orbit-count",
+      "lean_fragment": "Nat.card (MulAction.orbitRel.Quotient\n    (Equiv.Perm (Fin n) × Equiv.Perm (Fin n)) (orbitSizedSubsets (Equiv.Perm (Fin n)) k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k_n(x)=\\left\\lfloor \\frac m2+x\\sqrt{\\frac m4}\\right\\rfloor",
+      "id": "floor-index",
+      "lean_fragment": "⌊(n ! : ℝ) / 2 + x * Real.sqrt ((n ! : ℝ) / 4)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Lambda_n=\\frac{\\binom{m}{\\lfloor m/2\\rfloor}}{m^2}",
+      "id": "normalization",
+      "lean_fragment": "(Nat.choose (n !) (n ! / 2) : ℝ) / (n ! : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $T$ in the formula for $B_n$ is extended by zero at integer indices outside $\\{1,\\ldots,m\\}$.",
+      "id": "profile-support",
+      "lean_fragment": "if 1 ≤ k ∧ k ≤ (n ! : ℤ)\n  then (BouthatTripathiProblem2.orbitCount n k.toNat : ℝ) /\n    BouthatTripathiProblem2.normalization n\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Log-concavity means that for every $x,y\\in\\mathbb R$ and every real $0<t<1$,",
+      "id": "log-concavity",
+      "lean_fragment": "∀ x y t : ℝ, 0 < t → t < 1 →\n    BouthatTripathiProblem2.profile n x ^ (1 - t) * BouthatTripathiProblem2.profile n y ^ t ≤\n      BouthatTripathiProblem2.profile n ((1 - t) * x + t * y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an integer $N$ such that $B_n$ is log-concave on all of $\\mathbb R$ for every natural number $n\\ge N$? If so, what is the least such $N$?",
+      "id": "threshold",
+      "lean_fragment": "∃ N : ℤ, ∀ n : ℕ, N ≤ (n : ℤ) → BouthatTripathiProblem2.logConcave n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfb1903b522046a0319e0c5455cdd8bf0b0e69c2",
+  "reading": {
+    "en": {
+      "contribution": "The registered existence statement captures every integer threshold and every real interpolation test. An independently recompiled TrureTuring disproof uses three consecutive endpoint counts for each n≥3 and answers the conditional smallest-threshold question by showing there is no eligible threshold.",
+      "credit": "Ludovick Bouthat and Raghavendra Tripathi posed Problem 2 in arXiv:2508.07463v1, §5, p. 16. Section 1.1 credits Tripathi's two-subset and complement identities. The fixed TrureTuring Lean declaration independently constructs the endpoint obstruction.",
+      "motivation": "The scaling limit and the fixed-real-argument ratio limit in Corollaries 1.2–1.3 motivate asking whether log-concavity eventually holds uniformly over the whole real line.",
+      "statement": "For a natural number $n$, let $S_n$ be the symmetric group on $n$ letters and set $m=n!$. Let $T(n,k)$ count the equivalence classes of $k$-element subsets of $S_n$, where $A$ and $A'$ are equivalent if $A'=gAh$ for some $g,h\\in S_n$. For $x\\in\\mathbb R$, define\n\n$$\nk_n(x)=\\left\\lfloor \\frac m2+x\\sqrt{\\frac m4}\\right\\rfloor,\n\\qquad \\Lambda_n=\\frac{\\binom{m}{\\lfloor m/2\\rfloor}}{m^2},\n\\qquad B_n(x)=\\frac{T(n,k_n(x))}{\\Lambda_n}.\n$$\n\nHere $T$ in the formula for $B_n$ is extended by zero at integer indices outside $\\{1,\\ldots,m\\}$. Does there exist an integer $N$ such that $B_n$ is log-concave on all of $\\mathbb R$ for every natural number $n\\ge N$? If so, what is the least such $N$?\n\nLog-concavity means that for every $x,y\\in\\mathbb R$ and every real $0<t<1$,\n\n$$\nB_n(x)^{1-t}B_n(y)^t\\le B_n\\big((1-t)x+ty\\big).\n$$",
+      "title": "Bouthat–Tripathi Problem 2 on the Threshold for Log-Concavity of the Orbit Profile"
+    },
+    "zh": {
+      "contribution": "登记命题覆盖任意整数阈值及任意实参数的插值不等式。独立复编译的 TrureTuring 否证利用每个 n≥3 的三个相邻端点轨道计数，证明合格阈值集合为空，从而回答最小阈值的条件子问。",
+      "credit": "Ludovick Bouthat 与 Raghavendra Tripathi 在 arXiv:2508.07463v1 第 5 节印刷页 16 提出 Problem 2。第 1.1 节归功于 Tripathi 的二元子集计数和补集对称恒等式。固定的 TrureTuring Lean 声明直接构造端点反例。",
+      "motivation": "推论 1.2 的尺度极限和推论 1.3 在固定实参数下的比值极限引出全实数域上一致成立的对数凹性问题。",
+      "statement": "对自然数 $n$，令 $S_n$ 为 $n$ 个元素上的对称群，并令 $m=n!$。若存在 $g,h\\in S_n$ 使 $A'=gAh$，则称 $S_n$ 的两个 $k$ 元子集 $A,A'$ 等价。记 $T(n,k)$ 为这类等价类的个数。对 $x\\in\\mathbb R$，定义\n\n$$\nk_n(x)=\\left\\lfloor \\frac m2+x\\sqrt{\\frac m4}\\right\\rfloor,\n\\qquad \\Lambda_n=\\frac{\\binom{m}{\\lfloor m/2\\rfloor}}{m^2},\n\\qquad B_n(x)=\\frac{T(n,k_n(x))}{\\Lambda_n}.\n$$\n\n在 $B_n$ 的公式中，若整数指标不在 $\\{1,\\ldots,m\\}$ 内，则把 $T$ 延拓为零。是否存在整数 $N$，使得对每个满足 $n\\ge N$ 的自然数 $n$，$B_n$ 在整个 $\\mathbb R$ 上都对数凹？若存在，最小的这样的 $N$ 是多少？\n\n对数凹性要求对所有实数 $x,y$ 和每个满足 $0<t<1$ 的实数 $t$ 都有\n\n$$\nB_n(x)^{1-t}B_n(y)^t\\le B_n\\big((1-t)x+ty\\big).\n$$",
+      "title": "Bouthat–Tripathi 问题 2：轨道函数的对数凹性阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-030212-C9D0-BouthatTripathiOrbitLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The displayed [n!] support includes n! and excludes zero. The floor definition retains exact breakpoint behavior. Positive central scaling and zero-extension yield a nonnegative profile at every argument. The counterexample uses admissible m−2,m−1,m for m=n!, n≥3. The choice n=max(3,N.toNat) works even for negative N.",
+    "correspondence": {
+      "conclusion": "The existence assertion for eventual global log-concavity. Independent compilation establishes its negation and therefore the nonexistence of a least threshold.",
+      "correspondence": "Frozen manuscript and Lean definitions agree on all these objects; replacing the second translation factor by its inverse preserves precisely the orbit relation. The condition at t=0 and t=1 is tautological. The formal claim is definitionally equal to the pinned upstream claim.",
+      "definitions": "From §1.1 and Corollary 1.2: two-sided orbit count of k-element subsets of S_n, integer floor of the real center/scale expression, central binomial normalization divided by (n!)², and zero extension outside [n!].",
+      "hypotheses": "n is natural, N is integer, n≥N, x,y are arbitrary reals, interior real interpolation weights.",
+      "reviewer": "site-review-0_AV-mYiSBgBmAmmWH01_sb_8r9yNjEX9LgBbXS03lo",
+      "scope": "The whole Problem 2 is answered by the verified negative existence direction. The two-sided pair statistics of Problem 1 and the remaining §5 problems concern distinct questions; no duplicate threshold target was found in the independently traversed catalog.",
+      "source_statement": "Problem 2, §5, printed p. 16, arXiv:2508.07463v1: Does there exist an integer N such that B_n(x) is log-concave for all n≥N? If so, what is the smallest such N?"
+    },
+    "dependencies": "The frozen target imports Mathlib only. The exact candidate imports Target and D5.S3.Combinatorics.GroupActions.BouthatTripathiOrbitLogConcavity at 65cf0e2d1df66bdf789024cdae335d32b34f6b94; actual source, target and candidate compiled on Lean v4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Both result and wishpool_disproof use only propext, Classical.choice and Quot.sound.",
+    "domains": "N ranges over ℤ, n over ℕ, k_n over ℤ, and x,y,t over ℝ. The raw orbit count uses ℕ subset sizes and the profile explicitly guards integer indices.",
+    "nonvacuity": "For every proposed integer N, there is a natural n≥N; for n≥3 the endpoint indices are all valid and give orbit counts at least two, one and one. Equally spaced real arguments attain those indices, and the midpoint test is strictly reversed.",
+    "preparer": "site-publication-cfb1903b522046a0319e0c5455cdd8bf0b0e69c2",
+    "reviewer": "site-review-0_AV-mYiSBgBmAmmWH01_sb_8r9yNjEX9LgBbXS03lo",
+    "source_sha256": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6",
+    "target_digest": "9d970c4b735a1140d8d063263847384960978abeca836f348d344085422eb9bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludovick Bouthat",
+      "Raghavendra Tripathi"
+    ],
+    "locator": "Section 5, Problem 2 (Threshold for Log-Concavity), printed p. 16.",
+    "path": "README.md",
+    "prior_credit": "Bouthat and Tripathi posed Problem 2 in arXiv:2508.07463v1. Section 1.1 credits Tripathi’s orbit-count and complement identities. The fixed TrureTuring development derives the needed endpoint counts directly from the quotient and refutes the existence assertion.",
+    "revision": "cfb1903b522046a0319e0c5455cdd8bf0b0e69c2",
+    "sha256": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6"
+  },
+  "source_digest": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6",
+  "sources": {
+    "README.md": {
+      "sha256": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Finite.Perm\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.GroupTheory.GroupAction.Defs\nimport Mathlib.SetTheory.Cardinal.NatCard\n\nopen scoped Nat\n\nprivate def orbitSizedSubsets (G : Type*) (k : ℕ) := {s : Finset G // s.card = k}\n\nprivate def orbitTranslation {G : Type*} [Group G] (g h : G) : G ≃ G :=\n  (Equiv.mulLeft g).trans (Equiv.mulRight h)\n\nprivate instance orbitSubsetAction {G : Type*} [Group G] (k : ℕ) :\n    MulAction (G × G) (orbitSizedSubsets G k) where\n  smul p s := ⟨s.val.map (orbitTranslation p.1 p.2⁻¹).toEmbedding, by simp [s.property]⟩\n  one_smul s := by\n    apply Subtype.ext\n    change s.val.map (orbitTranslation 1 1⁻¹).toEmbedding = s.val\n    ext x\n    simp [orbitTranslation]\n  mul_smul p q s := by\n    apply Subtype.ext\n    change s.val.map (orbitTranslation (p.1 * q.1) (p.2 * q.2)⁻¹).toEmbedding =\n      (s.val.map (orbitTranslation q.1 q.2⁻¹).toEmbedding).map\n        (orbitTranslation p.1 p.2⁻¹).toEmbedding\n    rw [Finset.map_map]\n    congr 1\n    ext x\n    simp [orbitTranslation, mul_assoc]\n\n/-- The number of two-sided translation orbits of `k`-subsets of the symmetric group. -/\nnoncomputable def BouthatTripathiProblem2.orbitCount (n k : ℕ) : ℕ :=\n  Nat.card (MulAction.orbitRel.Quotient\n    (Equiv.Perm (Fin n) × Equiv.Perm (Fin n)) (orbitSizedSubsets (Equiv.Perm (Fin n)) k))\n\n/-- The integer floor index of Corollary 1.2. -/\nnoncomputable def BouthatTripathiProblem2.floorIndex (n : ℕ) (x : ℝ) : ℤ :=\n  ⌊(n ! : ℝ) / 2 + x * Real.sqrt ((n ! : ℝ) / 4)⌋\n\n/-- The central binomial count divided by the square of the group cardinality. -/\nnoncomputable def BouthatTripathiProblem2.normalization (n : ℕ) : ℝ :=\n  (Nat.choose (n !) (n ! / 2) : ℝ) / (n ! : ℝ) ^ 2\n\n/-- The orbit profile of Corollary 1.2, extended by zero off the one-based index range. -/\nnoncomputable def BouthatTripathiProblem2.profile (n : ℕ) (x : ℝ) : ℝ :=\n  let k := BouthatTripathiProblem2.floorIndex n x\n  if 1 ≤ k ∧ k ≤ (n ! : ℤ)\n  then (BouthatTripathiProblem2.orbitCount n k.toNat : ℝ) /\n    BouthatTripathiProblem2.normalization n\n  else 0\n\n/-- Global log-concavity of the nonnegative orbit profile at a given `n`. -/\ndef BouthatTripathiProblem2.logConcave (n : ℕ) : Prop :=\n  ∀ x y t : ℝ, 0 < t → t < 1 →\n    BouthatTripathiProblem2.profile n x ^ (1 - t) * BouthatTripathiProblem2.profile n y ^ t ≤\n      BouthatTripathiProblem2.profile n ((1 - t) * x + t * y)\n\n/-- The existence assertion in Bouthat–Tripathi, Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ N : ℤ, ∀ n : ℕ, N ≤ (n : ℤ) → BouthatTripathiProblem2.logConcave n\n",
+    "state": "preparing",
+    "target_digest": "9d970c4b735a1140d8d063263847384960978abeca836f348d344085422eb9bb"
+  },
+  "target_id": "proposition"
+}
