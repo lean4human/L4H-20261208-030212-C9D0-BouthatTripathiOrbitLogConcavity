@@ -24,6 +24,30 @@
           "value": "这道题问归一化轨道函数是否从某个阈值起对所有实参数都满足对数凹不等式。推论 1.3 给出固定实参数的比值极限，原题的全局断言还涵盖随 n 变化的实参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The displayed [n!] support includes n! and excludes zero. The floor definition retains exact breakpoint behavior. Positive central scaling and zero-extension yield a nonnegative profile at every argument. The counterexample uses admissible m−2,m−1,m for m=n!, n≥3. The choice n=max(3,N.toNat) works even for negative N.",
+        "correspondence": {
+          "conclusion": "The existence assertion for eventual global log-concavity. Independent compilation establishes its negation and therefore the nonexistence of a least threshold.",
+          "correspondence": "Frozen manuscript and Lean definitions agree on all these objects; replacing the second translation factor by its inverse preserves precisely the orbit relation. The condition at t=0 and t=1 is tautological. The formal claim is definitionally equal to the pinned upstream claim.",
+          "definitions": "From §1.1 and Corollary 1.2: two-sided orbit count of k-element subsets of S_n, integer floor of the real center/scale expression, central binomial normalization divided by (n!)², and zero extension outside [n!].",
+          "hypotheses": "n is natural, N is integer, n≥N, x,y are arbitrary reals, interior real interpolation weights.",
+          "reviewer": "site-review-0_AV-mYiSBgBmAmmWH01_sb_8r9yNjEX9LgBbXS03lo",
+          "scope": "The whole Problem 2 is answered by the verified negative existence direction. The two-sided pair statistics of Problem 1 and the remaining §5 problems concern distinct questions; no duplicate threshold target was found in the independently traversed catalog.",
+          "source_statement": "Problem 2, §5, printed p. 16, arXiv:2508.07463v1: Does there exist an integer N such that B_n(x) is log-concave for all n≥N? If so, what is the smallest such N?"
+        },
+        "dependencies": "The frozen target imports Mathlib only. The exact candidate imports Target and D5.S3.Combinatorics.GroupActions.BouthatTripathiOrbitLogConcavity at 65cf0e2d1df66bdf789024cdae335d32b34f6b94; actual source, target and candidate compiled on Lean v4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Both result and wishpool_disproof use only propext, Classical.choice and Quot.sound.",
+        "domains": "N ranges over ℤ, n over ℕ, k_n over ℤ, and x,y,t over ℝ. The raw orbit count uses ℕ subset sizes and the profile explicitly guards integer indices.",
+        "evidence": {
+          "audit_sha256": "55839b0e5c0223c4073c470ec8858f2f08a39566ec5d30efecb0d72eb89aaf77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c73ba332f8d116001daec446da242378d3a6a08ddd14a12450dd8927c454379"
+        },
+        "nonvacuity": "For every proposed integer N, there is a natural n≥N; for n≥3 the endpoint indices are all valid and give orbit counts at least two, one and one. Equally spaced real arguments attain those indices, and the midpoint test is strictly reversed.",
+        "preparer": "site-publication-cfb1903b522046a0319e0c5455cdd8bf0b0e69c2",
+        "reviewer": "site-review-0_AV-mYiSBgBmAmmWH01_sb_8r9yNjEX9LgBbXS03lo",
+        "source_sha256": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6",
+        "target_digest": "9d970c4b735a1140d8d063263847384960978abeca836f348d344085422eb9bb"
+      },
       "source": {
         "authors": [
           "Ludovick Bouthat",
@@ -35,7 +59,7 @@
         "revision": "cfb1903b522046a0319e0c5455cdd8bf0b0e69c2",
         "sha256": "68d5501b96e7acec5e23b4ef9207334218defc759a1e683023b14fb61e7d9dd6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d970c4b735a1140d8d063263847384960978abeca836f348d344085422eb9bb"
     }
   }
